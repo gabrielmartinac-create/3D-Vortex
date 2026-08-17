@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>[STORE NAME] | 3D Printed Goods</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6f6f2;
+      color: #171717;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 246, 242, 0.95);
+      border-bottom: 1px solid #ddd;
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a:hover {
+      color: #5b4bdb;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      color: #5b4bdb;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -4px;
+      margin: 15px 0 25px;
+    }
+
+    .hero p {
+      color: #666;
+      font-size: 1.15rem;
+      max-width: 600px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      border: 1px solid #171717;
+      display: inline-block;
+    }
+
+    .button-primary {
+      background: #171717;
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: #5b4bdb;
+      border-color: #5b4bdb;
+    }
+
+    .button-secondary {
+      background: white;
+    }
+
+    .hero-image {
+      min-height: 400px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #dedcff, white);
+      display: grid;
+      place-items: center;
+      border: 1px solid #ddd;
+    }
+
+    .placeholder-shape {
+      width: 180px;
+      height: 180px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #5b4bdb, #9a8cff);
+      transform: rotate(12deg);
+      box-shadow: 25px 25px rgba(91, 75, 219, 0.15);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: 2.3rem;
+      margin-top: 5px;
+    }
+
+    /* PRODUCTS */
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .product-image {
+      aspect-ratio: 1 / 1;
+      background: #eeeeee;
+      display: grid;
+      place-items: center;
+      color: #888;
+      font-weight: bold;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eeeafd;
+      color: #5144bd;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .product h3 {
+      margin: 12px 0 5px;
+      font-size: 1.3rem;
+    }
+
+    .product-description {
+      color: #666;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      background: #171717;
+      color: white;
+      border-radius: 30px;
+      padding: 50px;
+    }
+
+    .about-box p {
+      color: #ccc;
+      max-width: 750px;
+      margin-top: 15px;
+    }
+
+    /* FAQ */
+
+    .faq-item {
+      border-top: 1px solid #ddd;
+      padding: 20px 0;
+    }
+
+    .faq-item p {
+      color: #666;
+      margin-top: 8px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-info {
+      color: #666;
+    }
+
+    .contact-info strong {
+      color: #171717;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid #ddd;
+      padding: 30px 0;
+      color: #666;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      .hero,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .products {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .about-box {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#">[STORE NAME]</a>
+
+        <div class="nav-links">
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+
+  <main>
+
+    <section class="container hero">
+
+      <div>
+        <div class="eyebrow">3D Printed • Made to Order</div>
+
+        <h1>
+          Useful things,
+          made one print
+          at a time.
+        </h1>
+
+        <p>
+          Welcome to [STORE NAME], a small 3D-printing shop
+          creating useful, fun, and customizable objects.
+        </p>
+
+        <div class="buttons">
+          <a class="button button-primary" href="#shop">
+            Browse Products
+          </a>
+
+          <a class="button button-secondary" href="#contact">
+            Custom Print
+          </a>
+        </div>
+      </div>
+
+
+      <div class="hero-image">
+        <div class="placeholder-shape"></div>
+      </div>
+
+    </section>
+
+
+    <!-- SHOP -->
+
+    <section id="shop" class="container">
+
+      <div class="section-title">
+        <div class="eyebrow">Shop</div>
+        <h2>Featured Prints</h2>
+        <p>Prices below are placeholders.</p>
+      </div>
+
+
+      <div class="products">
+
+        <!-- PRODUCT 1 -->
+
+        <article class="product">
+
+          <div class="product-image">
+            PRODUCT PHOTO
+          </div>
+
+          <div class="product-info">
+
+            <span class="tag">NEW</span>
+
+            <h3>[Product Name #1]</h3>
+
+            <p class="product-description">
+              Short description of your product goes here.
+            </p>
+
+            <div class="price">
+              $00.00
+            </div>
+
+            <div class="buttons">
+              <a class="button button-primary" href="#contact">
+                Buy / Inquire
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- PRODUCT 2 -->
+
+        <article class="product">
+
+          <div class="product-image">
+            PRODUCT PHOTO
+          </div>
+
+          <div class="product-info">
+
+            <span class="tag">POPULAR</span>
+
+            <h3>[Product Name #2]</h3>
+
+            <p class="product-description">
+              Short description of your product goes here.
+            </p>
+
+            <div class="price">
+              $00.00
+            </div>
+
+            <div class="buttons">
+              <a class="button button-primary" href="#contact">
+                Buy / Inquire
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- PRODUCT 3 -->
+
+        <article class="product">
+
+          <div class="product-image">
+            PRODUCT PHOTO
+          </div>
+
+          <div class="product-info">
+
+            <span class="tag">CUSTOM</span>
+
+            <h3>[Product Name #3]</h3>
+
+            <p class="product-description">
+              Short description of your product goes here.
+            </p>
+
+            <div class="price">
+              $00.00
+            </div>
+
+            <div class="buttons">
+              <a class="button button-primary" href="#contact">
+                Buy / Inquire
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about" class="container">
+
+      <div class="about-box">
+
+        <div class="eyebrow">
+          About Us
+        </div>
+
+        <h2>
+          Small shop. Big ideas.
+        </h2>
+
+        <p>
+          We design and 3D-print items in small batches.
+          Replace this paragraph with your story, what makes
+          your products special, what materials you use,
+          and what kinds of custom requests you accept.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+
+    <section id="faq" class="container">
+
+      <div class="section-title">
+        <div class="eyebrow">FAQ</div>
+        <h2>Good to know</h2>
+      </div>
+
+      <div class="faq-item">
+        <strong>How long does an order take?</strong>
+
+        <p>
+          [Example: Most orders ship within X–Y business days.]
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>Can I request a custom design?</strong>
+
+        <p>
+          [Explain what kinds of custom requests you accept.]
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>What materials do you use?</strong>
+
+        <p>
+          [List the materials you use and any care information.]
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="container">
+
+      <div class="contact">
+
+        <div>
+          <div class="eyebrow">Contact</div>
+
+          <h2>
+            Ready to make something?
+          </h2>
+
+          <p>
+            Until you have online checkout set up,
+            customers can contact you to place an order.
+          </p>
+        </div>
+
+
+        <div class="contact-info">
+
+          <p>
+            <strong>Email</strong><br>
+            <a href="mailto:YOUR_EMAIL@example.com">
+              YOUR_EMAIL@example.com
+            </a>
+          </p>
+
+          <br>
+
+          <p>
+            <strong>Social Media</strong><br>
+            @YOUR_USERNAME
+          </p>
+
+          <br>
+
+          <p>
+            <strong>Shipping</strong><br>
+            [Add your shipping/pickup information here.]
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      © 2026 [STORE NAME]
+
+      ·
+
+      3D Printed Goods
+
+      ·
+
+      <a href="#">Privacy</a>
+
+      ·
+
+      <a href="#">Terms</a>
+
+    </div>
+  </footer>
+
+</body>
+</html>
