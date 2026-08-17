@@ -4,13 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>[STORE NAME] | 3D Printed Goods</title>
+  <title>3D Vortex | 3D Printed Creations</title>
+
+  <meta
+    name="description"
+    content="3D Vortex creates fidgets, everyday 3D printed items, and custom creations."
+  >
 
   <style>
+    :root {
+      --navy: #0b1b33;
+      --blue: #173b6d;
+      --blue-light: #24558f;
+      --gray: #eef1f5;
+      --dark: #111827;
+      --muted: #667085;
+      --white: #ffffff;
+      --line: #dce2ea;
+      --success: #18794e;
+      --danger: #b42318;
+      --shadow: 0 14px 40px rgba(11, 27, 51, 0.10);
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html {
@@ -18,19 +35,27 @@
     }
 
     body {
+      margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: #f6f6f2;
-      color: #171717;
+      background: #f7f9fb;
+      color: var(--dark);
       line-height: 1.6;
     }
 
     a {
-      color: inherit;
       text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
     }
 
     .container {
-      width: min(1100px, 92%);
+      width: min(1120px, 92%);
       margin: auto;
     }
 
@@ -39,125 +64,200 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(246, 246, 242, 0.95);
-      border-bottom: 1px solid #ddd;
-      backdrop-filter: blur(10px);
+      z-index: 20;
+      background: rgba(247, 249, 251, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
     nav {
-      height: 70px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .logo {
-      font-size: 1.25rem;
-      font-weight: bold;
+    .brand {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .brand span {
+      color: var(--blue-light);
     }
 
     .nav-links {
       display: flex;
-      gap: 25px;
+      align-items: center;
+      gap: 26px;
     }
 
     .nav-links a:hover {
-      color: #5b4bdb;
+      color: var(--blue-light);
+    }
+
+    .cart-button {
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: white;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      background: white;
+      color: var(--navy);
+      border-radius: 99px;
+      padding: 1px 6px;
+      margin-left: 4px;
+      font-size: 0.8rem;
     }
 
     /* HERO */
 
     .hero {
-      min-height: 650px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 55px;
       align-items: center;
-      gap: 50px;
-      padding: 80px 0;
+      padding: 92px 0 80px;
     }
 
     .eyebrow {
-      color: #5b4bdb;
-      font-weight: bold;
+      color: var(--blue-light);
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 2px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
     h1 {
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      line-height: 0.95;
-      letter-spacing: -4px;
-      margin: 15px 0 25px;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -5px;
+      margin: 14px 0 24px;
+      color: var(--navy);
     }
 
-    .hero p {
-      color: #666;
+    h2 {
+      font-size: 2.25rem;
+      letter-spacing: -1.5px;
+      margin: 6px 0 10px;
+      color: var(--navy);
+    }
+
+    .lead {
       font-size: 1.15rem;
-      max-width: 600px;
+      color: var(--muted);
+      max-width: 650px;
     }
 
     .buttons {
       display: flex;
       gap: 12px;
-      margin-top: 30px;
       flex-wrap: wrap;
+      margin-top: 28px;
     }
 
     .button {
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-weight: bold;
-      border: 1px solid #171717;
       display: inline-block;
+      border: 1px solid var(--navy);
+      border-radius: 11px;
+      padding: 12px 18px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .button-primary {
-      background: #171717;
+    .primary {
+      background: var(--navy);
       color: white;
     }
 
-    .button-primary:hover {
-      background: #5b4bdb;
-      border-color: #5b4bdb;
+    .primary:hover {
+      background: var(--blue-light);
     }
 
-    .button-secondary {
+    .secondary {
       background: white;
     }
 
-    .hero-image {
-      min-height: 400px;
+    .hero-art {
+      min-height: 410px;
       border-radius: 30px;
-      background: linear-gradient(145deg, #dedcff, white);
+      background: linear-gradient(145deg, #dbe6f5, #ffffff);
+      border: 1px solid var(--line);
       display: grid;
       place-items: center;
-      border: 1px solid #ddd;
+      box-shadow: var(--shadow);
     }
 
-    .placeholder-shape {
-      width: 180px;
-      height: 180px;
-      border-radius: 25px;
-      background: linear-gradient(135deg, #5b4bdb, #9a8cff);
-      transform: rotate(12deg);
-      box-shadow: 25px 25px rgba(91, 75, 219, 0.15);
+    .vortex {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 30deg,
+          #0b1b33,
+          #24558f,
+          #9aafc9,
+          #0b1b33
+        );
+      position: relative;
+      box-shadow: 0 24px 45px rgba(11, 27, 51, 0.20);
+    }
+
+    .vortex::after {
+      content: "";
+      position: absolute;
+      inset: 35px;
+      border-radius: 50%;
+      background: #f7f9fb;
+      border: 16px solid #173b6d;
     }
 
     /* SECTIONS */
 
     section {
-      padding: 75px 0;
+      padding: 70px 0;
     }
 
-    .section-title {
-      margin-bottom: 30px;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 28px;
     }
 
-    .section-title h2 {
-      font-size: 2.3rem;
-      margin-top: 5px;
+    .muted {
+      color: var(--muted);
+    }
+
+    /* FILTERS */
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
     }
 
     /* PRODUCTS */
@@ -170,105 +270,225 @@
 
     .product {
       background: white;
-      border: 1px solid #ddd;
+      border: 1px solid var(--line);
       border-radius: 20px;
       overflow: hidden;
+      box-shadow: 0 6px 22px rgba(11, 27, 51, 0.05);
     }
 
     .product-image {
       aspect-ratio: 1 / 1;
-      background: #eeeeee;
+      background: #e9edf2;
       display: grid;
       place-items: center;
-      color: #888;
-      font-weight: bold;
+      color: #7a8492;
+      font-weight: 800;
     }
 
-    .product-info {
+    .product-body {
       padding: 20px;
     }
 
     .tag {
       display: inline-block;
-      padding: 5px 10px;
+      background: #e7eef8;
+      color: var(--blue);
+      padding: 4px 9px;
       border-radius: 999px;
-      background: #eeeafd;
-      color: #5144bd;
-      font-size: 0.75rem;
-      font-weight: bold;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .tag.sold {
+      background: #fee4e2;
+      color: var(--danger);
     }
 
     .product h3 {
       margin: 12px 0 5px;
-      font-size: 1.3rem;
-    }
-
-    .product-description {
-      color: #666;
+      font-size: 1.25rem;
     }
 
     .price {
-      font-size: 1.2rem;
-      font-weight: bold;
+      font-weight: 900;
+      font-size: 1.15rem;
       margin-top: 12px;
+    }
+
+    .details {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .product-actions button {
+      flex: 1;
+    }
+
+    .control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+    }
+
+    /* CUSTOM REQUEST */
+
+    .custom-box {
+      background: var(--navy);
+      color: white;
+      border-radius: 28px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .custom-box h2 {
+      color: white;
+    }
+
+    .custom-box p {
+      color: #cbd5e1;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #ccd5df;
+      border-radius: 9px;
+      background: white;
+      color: #111827;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .notice {
+      background: #eef5ff;
+      border: 1px solid #cbdcf2;
+      padding: 12px;
+      border-radius: 10px;
+      color: #23466f;
+      font-size: 0.9rem;
     }
 
     /* ABOUT */
 
-    .about-box {
-      background: #171717;
-      color: white;
-      border-radius: 30px;
-      padding: 50px;
-    }
-
-    .about-box p {
-      color: #ccc;
-      max-width: 750px;
-      margin-top: 15px;
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
     }
 
     /* FAQ */
 
-    .faq-item {
-      border-top: 1px solid #ddd;
-      padding: 20px 0;
+    .faq {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
     }
 
-    .faq-item p {
-      color: #666;
-      margin-top: 8px;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-    }
-
-    .contact-info {
-      color: #666;
-    }
-
-    .contact-info strong {
-      color: #171717;
+    .faq p {
+      margin: 7px 0 0;
+      color: var(--muted);
     }
 
     /* FOOTER */
 
     footer {
-      border-top: 1px solid #ddd;
+      border-top: 1px solid var(--line);
       padding: 30px 0;
-      color: #666;
+      color: var(--muted);
+    }
+
+    /* CART */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 15, 30, 0.55);
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-card {
+      background: white;
+      width: min(620px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close {
+      border: 0;
+      background: #eef1f5;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-total {
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-align: right;
+      margin-top: 18px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
     }
 
     /* MOBILE */
 
-    @media (max-width: 800px) {
+    @media (max-width: 850px) {
       .hero,
-      .contact {
+      .custom-box,
+      .about {
         grid-template-columns: 1fr;
       }
 
@@ -276,25 +496,25 @@
         grid-template-columns: 1fr 1fr;
       }
 
-      .nav-links {
+      .nav-links > a {
         display: none;
       }
     }
 
-    @media (max-width: 550px) {
+    @media (max-width: 560px) {
       .products {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        padding: 50px 0;
+        padding-top: 55px;
       }
 
       h1 {
-        letter-spacing: -2px;
+        letter-spacing: -3px;
       }
 
-      .about-box {
+      .custom-box {
         padding: 30px;
       }
     }
@@ -303,314 +523,1089 @@
 
 <body>
 
-  <!-- NAVIGATION -->
+<header>
+  <div class="container">
+    <nav>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a class="logo" href="#">[STORE NAME]</a>
+      <a class="brand" href="#">
+        3D <span>Vortex</span>
+      </a>
 
-        <div class="nav-links">
-          <a href="#shop">Shop</a>
-          <a href="#about">About</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
+      <div class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="#custom">Custom</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
 
+        <button class="cart-button" onclick="openCart()">
+          Cart
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+
+<main>
 
   <!-- HERO -->
 
-  <main>
+  <section class="container hero">
 
-    <section class="container hero">
+    <div>
+
+      <div class="eyebrow">
+        3D Printed • Made for You
+      </div>
+
+      <h1>
+        Ideas turned into objects.
+      </h1>
+
+      <p class="lead">
+        Welcome to 3D Vortex. Shop fidgets and useful everyday
+        creations, or send us an idea and we'll see what we can make.
+      </p>
+
+      <div class="buttons">
+
+        <a class="button primary" href="#shop">
+          Shop 3D Vortex
+        </a>
+
+        <a class="button secondary" href="#custom">
+          Request a Custom Print
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="hero-art">
+
+      <div
+        class="vortex"
+        aria-label="3D Vortex logo placeholder"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SHOP -->
+
+  <section id="shop" class="container">
+
+    <div class="section-head">
 
       <div>
-        <div class="eyebrow">3D Printed • Made to Order</div>
-
-        <h1>
-          Useful things,
-          made one print
-          at a time.
-        </h1>
-
-        <p>
-          Welcome to [STORE NAME], a small 3D-printing shop
-          creating useful, fun, and customizable objects.
-        </p>
-
-        <div class="buttons">
-          <a class="button button-primary" href="#shop">
-            Browse Products
-          </a>
-
-          <a class="button button-secondary" href="#contact">
-            Custom Print
-          </a>
-        </div>
-      </div>
-
-
-      <div class="hero-image">
-        <div class="placeholder-shape"></div>
-      </div>
-
-    </section>
-
-
-    <!-- SHOP -->
-
-    <section id="shop" class="container">
-
-      <div class="section-title">
-        <div class="eyebrow">Shop</div>
-        <h2>Featured Prints</h2>
-        <p>Prices below are placeholders.</p>
-      </div>
-
-
-      <div class="products">
-
-        <!-- PRODUCT 1 -->
-
-        <article class="product">
-
-          <div class="product-image">
-            PRODUCT PHOTO
-          </div>
-
-          <div class="product-info">
-
-            <span class="tag">NEW</span>
-
-            <h3>[Product Name #1]</h3>
-
-            <p class="product-description">
-              Short description of your product goes here.
-            </p>
-
-            <div class="price">
-              $00.00
-            </div>
-
-            <div class="buttons">
-              <a class="button button-primary" href="#contact">
-                Buy / Inquire
-              </a>
-            </div>
-
-          </div>
-
-        </article>
-
-
-        <!-- PRODUCT 2 -->
-
-        <article class="product">
-
-          <div class="product-image">
-            PRODUCT PHOTO
-          </div>
-
-          <div class="product-info">
-
-            <span class="tag">POPULAR</span>
-
-            <h3>[Product Name #2]</h3>
-
-            <p class="product-description">
-              Short description of your product goes here.
-            </p>
-
-            <div class="price">
-              $00.00
-            </div>
-
-            <div class="buttons">
-              <a class="button button-primary" href="#contact">
-                Buy / Inquire
-              </a>
-            </div>
-
-          </div>
-
-        </article>
-
-
-        <!-- PRODUCT 3 -->
-
-        <article class="product">
-
-          <div class="product-image">
-            PRODUCT PHOTO
-          </div>
-
-          <div class="product-info">
-
-            <span class="tag">CUSTOM</span>
-
-            <h3>[Product Name #3]</h3>
-
-            <p class="product-description">
-              Short description of your product goes here.
-            </p>
-
-            <div class="price">
-              $00.00
-            </div>
-
-            <div class="buttons">
-              <a class="button button-primary" href="#contact">
-                Buy / Inquire
-              </a>
-            </div>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- ABOUT -->
-
-    <section id="about" class="container">
-
-      <div class="about-box">
 
         <div class="eyebrow">
-          About Us
+          Shop
         </div>
 
         <h2>
-          Small shop. Big ideas.
+          Featured Creations
+        </h2>
+
+        <p class="muted">
+          Choose your options before adding an item to your cart.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="filters">
+
+      <button
+        class="filter active"
+        onclick="filterProducts('all', this)"
+      >
+        All
+      </button>
+
+      <button
+        class="filter"
+        onclick="filterProducts('Fidgets', this)"
+      >
+        Fidgets
+      </button>
+
+      <button
+        class="filter"
+        onclick="filterProducts('Everyday', this)"
+      >
+        Everyday Items
+      </button>
+
+    </div>
+
+
+    <div
+      class="products"
+      id="products"
+    ></div>
+
+  </section>
+
+
+  <!-- CUSTOM REQUESTS -->
+
+  <section id="custom" class="container">
+
+    <div class="custom-box">
+
+      <div>
+
+        <div class="eyebrow">
+          Custom Requests
+        </div>
+
+        <h2>
+          Have an idea?
         </h2>
 
         <p>
-          We design and 3D-print items in small batches.
-          Replace this paragraph with your story, what makes
-          your products special, what materials you use,
-          and what kinds of custom requests you accept.
+          Tell us what you want made. You can describe it,
+          attach a reference image, or email us directly.
+          We'll review the request and get back to you.
         </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- FAQ -->
-
-    <section id="faq" class="container">
-
-      <div class="section-title">
-        <div class="eyebrow">FAQ</div>
-        <h2>Good to know</h2>
-      </div>
-
-      <div class="faq-item">
-        <strong>How long does an order take?</strong>
 
         <p>
-          [Example: Most orders ship within X–Y business days.]
+          <strong>Email:</strong>
+          YOUR_EMAIL@example.com
         </p>
+
       </div>
 
-      <div class="faq-item">
-        <strong>Can I request a custom design?</strong>
 
-        <p>
-          [Explain what kinds of custom requests you accept.]
-        </p>
-      </div>
-
-      <div class="faq-item">
-        <strong>What materials do you use?</strong>
-
-        <p>
-          [List the materials you use and any care information.]
-        </p>
-      </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-
-    <section id="contact" class="container">
-
-      <div class="contact">
+      <form id="customForm">
 
         <div>
-          <div class="eyebrow">Contact</div>
 
-          <h2>
-            Ready to make something?
-          </h2>
+          <label for="name">
+            Your Name
+          </label>
 
-          <p>
-            Until you have online checkout set up,
-            customers can contact you to place an order.
-          </p>
+          <input
+            id="name"
+            required
+            placeholder="Your name"
+          >
+
+        </div>
+
+
+        <div>
+
+          <label for="email">
+            Your Email
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+          >
+
         </div>
 
 
-        <div class="contact-info">
+        <div>
 
-          <p>
-            <strong>Email</strong><br>
-            <a href="mailto:YOUR_EMAIL@example.com">
-              YOUR_EMAIL@example.com
-            </a>
-          </p>
+          <label for="description">
+            Describe Your Idea
+          </label>
 
-          <br>
-
-          <p>
-            <strong>Social Media</strong><br>
-            @YOUR_USERNAME
-          </p>
-
-          <br>
-
-          <p>
-            <strong>Shipping</strong><br>
-            [Add your shipping/pickup information here.]
-          </p>
+          <textarea
+            id="description"
+            required
+            placeholder="What would you like us to print?"
+          ></textarea>
 
         </div>
+
+
+        <div>
+
+          <label for="reference">
+            Reference Photo
+          </label>
+
+          <input
+            id="reference"
+            type="file"
+            accept="image/*"
+          >
+
+        </div>
+
+
+        <button
+          class="button primary"
+          type="submit"
+        >
+          Prepare Email Request
+        </button>
+
+
+        <div class="notice">
+
+          The form prepares an email for now.
+          Later, we can make the website upload the
+          image automatically.
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section id="about" class="container">
+
+    <div class="about">
+
+      <div>
+
+        <div class="eyebrow">
+          About 3D Vortex
+        </div>
+
+        <h2>
+          Small prints. Big possibilities.
+        </h2>
 
       </div>
 
-    </section>
 
-  </main>
+      <div>
 
+        <p class="muted">
 
-  <!-- FOOTER -->
+          3D Vortex creates fidgets, practical everyday
+          objects, and custom 3D printed creations.
 
-  <footer>
-    <div class="container">
+          Replace this text with your real story as
+          the business grows.
 
-      © 2026 [STORE NAME]
+        </p>
 
-      ·
-
-      3D Printed Goods
-
-      ·
-
-      <a href="#">Privacy</a>
-
-      ·
-
-      <a href="#">Terms</a>
+      </div>
 
     </div>
-  </footer>
+
+  </section>
+
+
+  <!-- FAQ -->
+
+  <section id="faq" class="container">
+
+    <div class="eyebrow">
+      FAQ
+    </div>
+
+    <h2>
+      Questions?
+    </h2>
+
+
+    <div class="faq">
+
+      <strong>
+        How long does printing take?
+      </strong>
+
+      <p>
+        Each product will show its estimated
+        print and completion time.
+      </p>
+
+    </div>
+
+
+    <div class="faq">
+
+      <strong>
+        Can I choose a different color?
+      </strong>
+
+      <p>
+        Yes. Available colors will appear
+        on each product.
+      </p>
+
+    </div>
+
+
+    <div class="faq">
+
+      <strong>
+        Do you make custom items?
+      </strong>
+
+      <p>
+        Yes. Send us a description and,
+        when helpful, a reference photo.
+      </p>
+
+    </div>
+
+
+    <div class="faq">
+
+      <strong>
+        How do I pay?
+      </strong>
+
+      <p>
+        Online checkout is planned.
+        Our payment provider will be connected
+        once we choose one.
+      </p>
+
+    </div>
+
+
+    <div class="faq">
+
+      <strong>
+        Do you ship?
+      </strong>
+
+      <p>
+        Shipping options are still being decided.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="container">
+
+    © 2026 3D Vortex · 3D Printed Goods
+
+  </div>
+
+</footer>
+
+
+<!-- CART -->
+
+<div
+  id="cartModal"
+  class="modal"
+  onclick="closeCartOutside(event)"
+>
+
+  <div class="modal-card">
+
+    <div class="modal-head">
+
+      <h2>
+        Your Cart
+      </h2>
+
+      <button
+        class="close"
+        onclick="closeCart()"
+      >
+        Close
+      </button>
+
+    </div>
+
+
+    <div id="cartItems"></div>
+
+
+    <div
+      id="cartTotal"
+      class="cart-total"
+    ></div>
+
+
+    <div class="buttons">
+
+      <button
+        class="button secondary"
+        onclick="clearCart()"
+      >
+        Clear Cart
+      </button>
+
+      <button
+        class="button primary"
+        onclick="checkout()"
+      >
+        Checkout
+      </button>
+
+    </div>
+
+
+    <div
+      id="checkoutNotice"
+      class="notice"
+      style="margin-top:15px;display:none"
+    >
+
+      Checkout is currently a placeholder.
+
+      Connect your chosen payment provider
+      before accepting real payments.
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  /*
+    ==========================================================
+    3D VORTEX PRODUCTS
+    ==========================================================
+
+    CHANGE THESE EXAMPLES TO YOUR REAL PRODUCTS.
+
+    Each product has:
+
+    name
+    category
+    description
+    price
+    image
+    colors
+    sizes
+    printTime
+    stock
+  */
+
+
+  const products = [
+
+    {
+      id: 1,
+
+      name: "Vortex Fidget #1",
+
+      category: "Fidgets",
+
+      description:
+        "A satisfying 3D printed fidget for everyday use.",
+
+      price: 8.99,
+
+      image: "PRODUCT PHOTO",
+
+      colors: [
+        "Dark Blue",
+        "Gray",
+        "Black"
+      ],
+
+      sizes: [
+        "Small",
+        "Medium"
+      ],
+
+      printTime: "1–2 days",
+
+      stock: true
+    },
+
+
+    {
+      id: 2,
+
+      name: "Vortex Fidget #2",
+
+      category: "Fidgets",
+
+      description:
+        "A compact fidget designed to be easy to carry.",
+
+      price: 10.99,
+
+      image: "PRODUCT PHOTO",
+
+      colors: [
+        "Dark Blue",
+        "Gray",
+        "White"
+      ],
+
+      sizes: [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+
+      printTime: "2–3 days",
+
+      stock: true
+    },
+
+
+    {
+      id: 3,
+
+      name: "Everyday Item #1",
+
+      category: "Everyday",
+
+      description:
+        "A practical printed item for your desk or home.",
+
+      price: 12.99,
+
+      image: "PRODUCT PHOTO",
+
+      colors: [
+        "Dark Blue",
+        "Gray"
+      ],
+
+      sizes: [
+        "Medium",
+        "Large"
+      ],
+
+      printTime: "2–4 days",
+
+      stock: true
+    },
+
+
+    {
+      id: 4,
+
+      name: "Coming Soon",
+
+      category: "Everyday",
+
+      description:
+        "A new 3D Vortex creation will be here soon.",
+
+      price: 15.00,
+
+      image: "COMING SOON",
+
+      colors: [
+        "Dark Blue"
+      ],
+
+      sizes: [
+        "Medium"
+      ],
+
+      printTime: "TBD",
+
+      stock: false
+    }
+
+  ];
+
+
+  let cart =
+    JSON.parse(
+      localStorage.getItem("vortexCart") || "[]"
+    );
+
+
+  let currentFilter = "all";
+
+
+  function money(value) {
+
+    return "$" + value.toFixed(2);
+
+  }
+
+
+  function renderProducts() {
+
+    const area =
+      document.getElementById("products");
+
+
+    const visible =
+      products.filter(function(product) {
+
+        return (
+          currentFilter === "all" ||
+          product.category === currentFilter
+        );
+
+      });
+
+
+    area.innerHTML =
+      visible.map(function(product) {
+
+        return `
+
+          <article class="product">
+
+            <div class="product-image">
+
+              ${product.image}
+
+            </div>
+
+
+            <div class="product-body">
+
+              <span
+                class="tag ${
+                  product.stock ? "" : "sold"
+                }"
+              >
+
+                ${
+                  product.stock
+                    ? "AVAILABLE"
+                    : "SOLD OUT"
+                }
+
+              </span>
+
+
+              <h3>
+                ${product.name}
+              </h3>
+
+
+              <p>
+                ${product.description}
+              </p>
+
+
+              <div class="price">
+
+                ${money(product.price)}
+
+              </div>
+
+
+              <div class="details">
+
+                Print time:
+                ${product.printTime}
+
+              </div>
+
+
+              <label
+                style="display:block;margin-top:13px"
+              >
+                Color
+              </label>
+
+
+              <select
+                id="color-${product.id}"
+                class="control"
+              >
+
+                ${product.colors
+                  .map(function(color) {
+                    return `<option>${color}</option>`;
+                  })
+                  .join("")}
+
+              </select>
+
+
+              <label
+                style="display:block;margin-top:10px"
+              >
+                Size
+              </label>
+
+
+              <select
+                id="size-${product.id}"
+                class="control"
+              >
+
+                ${product.sizes
+                  .map(function(size) {
+                    return `<option>${size}</option>`;
+                  })
+                  .join("")}
+
+              </select>
+
+
+              <div class="product-actions">
+
+                <button
+                  class="button primary"
+                  ${
+                    product.stock
+                      ? ""
+                      : "disabled"
+                  }
+
+                  onclick="addToCart(${product.id})"
+                >
+
+                  ${
+                    product.stock
+                      ? "Add to Cart"
+                      : "Sold Out"
+                  }
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        `;
+
+      }).join("");
+
+  }
+
+
+  function filterProducts(category, button) {
+
+    currentFilter = category;
+
+
+    document
+      .querySelectorAll(".filter")
+      .forEach(function(btn) {
+
+        btn.classList.remove("active");
+
+      });
+
+
+    button.classList.add("active");
+
+
+    renderProducts();
+
+  }
+
+
+  function addToCart(id) {
+
+    const product =
+      products.find(function(item) {
+
+        return item.id === id;
+
+      });
+
+
+    if (!product || !product.stock) {
+      return;
+    }
+
+
+    const color =
+      document.getElementById(
+        "color-" + id
+      ).value;
+
+
+    const size =
+      document.getElementById(
+        "size-" + id
+      ).value;
+
+
+    cart.push({
+
+      id: product.id,
+
+      name: product.name,
+
+      price: product.price,
+
+      color: color,
+
+      size: size
+
+    });
+
+
+    saveCart();
+
+    openCart();
+
+  }
+
+
+  function saveCart() {
+
+    localStorage.setItem(
+      "vortexCart",
+      JSON.stringify(cart)
+    );
+
+
+    updateCartCount();
+
+  }
+
+
+  function updateCartCount() {
+
+    document.getElementById(
+      "cartCount"
+    ).textContent = cart.length;
+
+  }
+
+
+  function renderCart() {
+
+    const area =
+      document.getElementById(
+        "cartItems"
+      );
+
+
+    const total =
+      cart.reduce(function(sum, item) {
+
+        return sum + item.price;
+
+      }, 0);
+
+
+    if (cart.length === 0) {
+
+      area.innerHTML =
+        '<div class="empty">Your cart is empty.</div>';
+
+    } else {
+
+      area.innerHTML =
+        cart.map(function(item, index) {
+
+          return `
+
+            <div class="cart-row">
+
+              <div>
+
+                <strong>
+                  ${item.name}
+                </strong>
+
+                <div class="muted">
+
+                  ${item.color}
+                  ·
+                  ${item.size}
+
+                </div>
+
+              </div>
+
+
+              <div>
+
+                <strong>
+                  ${money(item.price)}
+                </strong>
+
+
+                <button
+                  class="close"
+                  onclick="removeFromCart(${index})"
+                >
+
+                  Remove
+
+                </button>
+
+              </div>
+
+            </div>
+
+          `;
+
+        }).join("");
+
+    }
+
+
+    document.getElementById(
+      "cartTotal"
+    ).textContent =
+      cart.length
+        ? "Total: " + money(total)
+        : "";
+
+  }
+
+
+  function removeFromCart(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+    renderCart();
+
+  }
+
+
+  function clearCart() {
+
+    cart = [];
+
+    saveCart();
+
+    renderCart();
+
+  }
+
+
+  function openCart() {
+
+    renderCart();
+
+    document
+      .getElementById("cartModal")
+      .classList.add("open");
+
+  }
+
+
+  function closeCart() {
+
+    document
+      .getElementById("cartModal")
+      .classList.remove("open");
+
+  }
+
+
+  function closeCartOutside(event) {
+
+    if (
+      event.target.id === "cartModal"
+    ) {
+
+      closeCart();
+
+    }
+
+  }
+
+
+  function checkout() {
+
+    document.getElementById(
+      "checkoutNotice"
+    ).style.display = "block";
+
+  }
+
+
+  /*
+    CUSTOM REQUEST EMAIL
+
+    IMPORTANT:
+    Replace YOUR_EMAIL@example.com
+    with your real 3D Vortex email address.
+  */
+
+
+  document
+    .getElementById("customForm")
+    .addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+          document.getElementById(
+            "name"
+          ).value;
+
+
+        const email =
+          document.getElementById(
+            "email"
+          ).value;
+
+
+        const description =
+          document.getElementById(
+            "description"
+          ).value;
+
+
+        const subject =
+          encodeURIComponent(
+            "3D Vortex Custom Print Request"
+          );
+
+
+        const body =
+          encodeURIComponent(
+
+            "Name: " +
+            name +
+
+            "\nEmail: " +
+            email +
+
+            "\n\nCustom request:\n" +
+            description
+
+          );
+
+
+        window.location.href =
+          "mailto:YOUR_EMAIL@example.com" +
+          "?subject=" +
+          subject +
+          "&body=" +
+          body;
+
+      }
+    );
+
+
+  renderProducts();
+
+  updateCartCount();
+
+</script>
 
 </body>
 </html>
